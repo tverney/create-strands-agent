@@ -15,7 +15,7 @@ import type { ModuleName, PackageManager, ScaffoldConfig, InstallResult } from '
  * **Validates: Requirements 10.1, 10.3, 10.4**
  */
 describe('Property 9: Post-scaffold output matches selected modules', () => {
-  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore'];
+  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore', 'waiting'];
   const ALL_PACKAGE_MANAGERS: PackageManager[] = ['npm', 'yarn', 'pnpm'];
 
   let logOutput: string[];
@@ -48,7 +48,7 @@ describe('Property 9: Post-scaffold output matches selected modules', () => {
   const packageManagerArb = fc.constantFrom<PackageManager>(...ALL_PACKAGE_MANAGERS);
 
   /** Random subset of modules. */
-  const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 4 });
+  const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 5 });
 
   /** Complete ScaffoldConfig arbitrary. */
   const scaffoldConfigArb = fc

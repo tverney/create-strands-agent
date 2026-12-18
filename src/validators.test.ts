@@ -92,6 +92,7 @@ describe('validateModuleList', () => {
     expect(validateModuleList('guardrails')).toEqual({ valid: true });
     expect(validateModuleList('a2a')).toEqual({ valid: true });
     expect(validateModuleList('agentcore')).toEqual({ valid: true });
+    expect(validateModuleList('waiting')).toEqual({ valid: true });
   });
 
   it('accepts multiple valid modules', () => {

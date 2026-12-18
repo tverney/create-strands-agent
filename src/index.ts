@@ -60,7 +60,10 @@ function createProgram(): Command {
     .version('0.1.0')
     .argument('[project-name]', 'Name of the project to create')
     .option('-y, --yes', 'Skip interactive prompts and use defaults', false)
-    .option('-m, --modules <modules>', 'Comma-separated list of modules: memory,guardrails,a2a,agentcore')
+    .option(
+      '-m, --modules <modules>',
+      'Comma-separated list of modules: memory,guardrails,a2a,agentcore,waiting',
+    )
     .option('--package-manager <pm>', 'Package manager to use: npm, yarn, or pnpm')
     .option('--no-install', 'Skip automatic dependency installation')
     .action(async (projectName: string | undefined, options: Record<string, unknown>) => {

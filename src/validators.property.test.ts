@@ -13,10 +13,10 @@ import type { CLIFlags, ModuleName } from './types.js';
  * **Validates: Requirements 9.2**
  */
 describe('Property 7: Modules flag parsing', () => {
-  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore'];
+  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore', 'waiting'];
 
   /** Arbitrary for a random subset of valid module names. */
-  const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 4 });
+  const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 5 });
 
   it('validateModuleList accepts any valid subset as a comma-separated string', () => {
     fc.assert(
@@ -150,7 +150,7 @@ describe('Property 7: Modules flag parsing', () => {
  * **Validates: Requirements 9.5**
  */
 describe('Property 11: Conflicting flags produce errors', () => {
-  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore'];
+  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore', 'waiting'];
   const VALID_PACKAGE_MANAGERS = ['npm', 'yarn', 'pnpm'] as const;
 
   /**
@@ -181,7 +181,7 @@ describe('Property 11: Conflicting flags produce errors', () => {
 
   /** Arbitrary for a valid comma-separated module string (may be empty). */
   const validModulesArb = fc
-    .subarray(ALL_MODULES, { minLength: 0, maxLength: 4 })
+    .subarray(ALL_MODULES, { minLength: 0, maxLength: 5 })
     .map((mods) => mods.join(','));
 
   /** Arbitrary for a valid package manager string (may be empty). */

@@ -213,6 +213,7 @@ async function promptModules(cliModules?: string): Promise<Set<ModuleName>> {
       { name: 'Guardrails — input/output safety constraints', value: 'guardrails' },
       { name: 'A2A — Google Agent-to-Agent protocol support', value: 'a2a' },
       { name: 'AgentCore — AWS AgentCore deployment config', value: 'agentcore' },
+      { name: 'Waiting & watching (delegate to AgentCoffeeBreak)', value: 'waiting' },
     ],
   });
 

@@ -31,7 +31,7 @@ const execFileAsync = promisify(execFile);
 
 // ── Constants ───────────────────────────────────────────────────────────────
 
-const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore'];
+const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore', 'waiting'];
 
 /** Base files that are always generated regardless of module selection. */
 const BASE_FILES = [
@@ -60,6 +60,7 @@ const MODULE_FILES: Record<ModuleName, string[]> = {
     'deployment/agentcore-config.json',
     'src/server.ts',
   ],
+  waiting: ['src/waiting/waiting.ts'],
 };
 
 // ── Helpers ──────────────────────────────────────────────────────────────────

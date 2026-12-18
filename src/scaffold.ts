@@ -138,6 +138,13 @@ export const TEMPLATE_MANIFEST: TemplateManifest = [
     outputPath: 'src/server.ts',
     condition: (data: TemplateData) => data.hasAgentCore,
   },
+
+  // ── Waiting module templates ──────────────────────────────────────────
+  {
+    templatePath: 'waiting/src/waiting/waiting.ts.ejs',
+    outputPath: 'src/waiting/waiting.ts',
+    condition: (data: TemplateData) => data.hasWaiting,
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -165,6 +172,7 @@ export function toTemplateData(config: ScaffoldConfig): TemplateData {
     hasGuardrails: config.modules.has('guardrails'),
     hasA2A: config.modules.has('a2a'),
     hasAgentCore: config.modules.has('agentcore'),
+    hasWaiting: config.modules.has('waiting'),
     strandsVersion: STRANDS_VERSION,
     nodeVersion: NODE_VERSION,
   };

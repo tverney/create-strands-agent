@@ -6,7 +6,7 @@
 export type PackageManager = 'npm' | 'yarn' | 'pnpm';
 
 /** Optional modules that can be included in the scaffold. */
-export type ModuleName = 'memory' | 'guardrails' | 'a2a' | 'agentcore';
+export type ModuleName = 'memory' | 'guardrails' | 'a2a' | 'agentcore' | 'waiting';
 
 /** Raw CLI flags parsed from Commander arguments. */
 export interface CLIFlags {
@@ -36,6 +36,7 @@ export interface TemplateData {
   hasGuardrails: boolean;
   hasA2A: boolean;
   hasAgentCore: boolean;
+  hasWaiting: boolean;
   strandsVersion: string;
   nodeVersion: string;
 }

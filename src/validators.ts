@@ -11,6 +11,7 @@ const VALID_MODULES: ReadonlySet<string> = new Set<ModuleName>([
   'guardrails',
   'a2a',
   'agentcore',
+  'waiting',
 ]);
 
 /** All valid package manager names. */
@@ -82,7 +83,7 @@ export function validateModuleList(modules: string): ValidationResult {
     if (!VALID_MODULES.has(name)) {
       return {
         valid: false,
-        error: `Unknown module: "${name}". Valid modules: memory, guardrails, a2a, agentcore`,
+        error: `Unknown module: "${name}". Valid modules: memory, guardrails, a2a, agentcore, waiting`,
       };
     }
   }

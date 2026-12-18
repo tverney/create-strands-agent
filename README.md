@@ -36,6 +36,7 @@ That's it. You'll have a working Strands agent running locally.
 | **Guardrails** | Input and output safety constraints. Generates example guardrails demonstrating content validation and response filtering. |
 | **A2A** | Google's [Agent-to-Agent protocol](https://github.com/a2aproject/a2a-js) support. Generates an A2A server and agent card so your agent can communicate with other agents. |
 | **AgentCore** | AWS AgentCore deployment configuration. Generates a Dockerfile, deployment script, and AgentCore config for deploying to AWS. |
+| **Waiting** | Delegate timers and page watches to [AgentCoffeeBreak](https://agentcoffeebreak.com) instead of polling. Generates `src/waiting/waiting.ts` with `delegateTimer`, `delegateWatch` and `readJob`. First 5 jobs per client are free. |
 
 ## Usage
 
@@ -79,7 +80,7 @@ Defaults: npm as package manager, no optional modules, dependencies installed au
 | Flag | Description |
 |------|-------------|
 | `-y, --yes` | Skip interactive prompts, use defaults |
-| `-m, --modules <list>` | Comma-separated modules: `memory`, `guardrails`, `a2a`, `agentcore` |
+| `-m, --modules <list>` | Comma-separated modules: `memory`, `guardrails`, `a2a`, `agentcore`, `waiting` |
 | `--package-manager <pm>` | Package manager: `npm`, `yarn`, or `pnpm` |
 | `--no-install` | Skip automatic dependency installation |
 | `-V, --version` | Display the CLI version |

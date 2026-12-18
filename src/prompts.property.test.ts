@@ -11,7 +11,7 @@ import type { ModuleName, PackageManager, ScaffoldConfig } from './types.js';
  * **Validates: Requirements 2.4**
  */
 describe('Property 12: Configuration summary reflects all selections', () => {
-  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore'];
+  const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore', 'waiting'];
   const ALL_PACKAGE_MANAGERS: PackageManager[] = ['npm', 'yarn', 'pnpm'];
 
   let logOutput: string[];
@@ -40,7 +40,7 @@ describe('Property 12: Configuration summary reflects all selections', () => {
   const packageManagerArb = fc.constantFrom<PackageManager>('npm', 'yarn', 'pnpm');
 
   /** Arbitrary for a random subset of modules. */
-  const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 4 });
+  const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 5 });
 
   /** Arbitrary for a complete ScaffoldConfig. */
   const scaffoldConfigArb = fc

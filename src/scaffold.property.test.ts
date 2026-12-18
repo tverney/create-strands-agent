@@ -9,7 +9,7 @@ import type { ModuleName, ScaffoldConfig } from './types.js';
 
 // ── Shared constants and helpers ────────────────────────────────────────────
 
-const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore'];
+const ALL_MODULES: ModuleName[] = ['memory', 'guardrails', 'a2a', 'agentcore', 'waiting'];
 
 /** Files expected per module (output paths relative to project root). */
 const MODULE_FILES: Record<ModuleName, string[]> = {
@@ -26,6 +26,7 @@ const MODULE_FILES: Record<ModuleName, string[]> = {
     'deployment/agentcore-config.json',
     'src/server.ts',
   ],
+  waiting: ['src/waiting/waiting.ts'],
 };
 
 /** Dependencies added by each module (keys in package.json "dependencies"). */
@@ -34,6 +35,7 @@ const MODULE_DEPS: Record<ModuleName, string[]> = {
   guardrails: [],
   a2a: ['@a2a-js/sdk', 'express', 'uuid'],
   agentcore: ['express', '@aws-sdk/client-bedrock-agentcore'],
+  waiting: [],
 };
 
 /** Dev dependencies added by each module (keys in package.json "devDependencies"). */
@@ -42,6 +44,7 @@ const MODULE_DEV_DEPS: Record<ModuleName, string[]> = {
   guardrails: [],
   a2a: ['@types/express'],
   agentcore: ['@types/express'],
+  waiting: [],
 };
 
 /** Base dependencies always present. */
@@ -73,6 +76,7 @@ const MODULE_ENV_VARS: Record<ModuleName, string[]> = {
   guardrails: [],
   a2a: [],
   agentcore: ['AGENTCORE_REGION', 'AGENTCORE_ENDPOINT', 'AGENTCORE_AGENT_NAME'],
+  waiting: ['ACB_CLIENT_ID', 'ACB_CLIENT_SECRET'],
 };
 
 /** Import lines expected in src/index.ts per module. */
@@ -81,12 +85,13 @@ const MODULE_IMPORTS: Record<ModuleName, string | null> = {
   guardrails: "import { guardrails } from './guardrails/index.js';",
   a2a: null, // A2A has a separate server file, no import in index.ts
   agentcore: null, // AgentCore has a separate server file, no import in index.ts
+  waiting: null, // Waiting is a standalone utility module, no import in index.ts
 };
 
 // ── Arbitraries ─────────────────────────────────────────────────────────────
 
 /** Arbitrary for a random subset of module names. */
-const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 4 });
+const moduleSubsetArb = fc.subarray(ALL_MODULES, { minLength: 0, maxLength: 5 });
 
 /**
  * Arbitrary for a valid npm-style project name.
